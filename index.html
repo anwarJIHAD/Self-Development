@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Self Development & Mindset - Presentasi Interaktif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      .slide {
+        display: none;
+        min-height: 100%;
+      }
+
+      .slide.active {
+        display: flex;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .gradient-accent {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+
+      .slide-transition {
+        transition: all 0.3s ease-in-out;
+      }
+
+      .bullet-point {
+        position: relative;
+        padding-left: 1.5rem;
+      }
+
+      .bullet-point::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: #10b981;
+        font-weight: bold;
+      }
+
+      .progress-bar {
+        transition: width 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes rotateIn {
+        from {
+          opacity: 0;
+          transform: rotate(-10deg) scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: rotate(0deg) scale(1);
+        }
+      }
+
+      @keyframes bounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.3);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.05);
+        }
+        70% {
+          transform: scale(0.9);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .animate-fade-in {
+        animation: fadeInUp 0.8s ease-out;
+      }
+
+      .animate-slide-left {
+        animation: slideInLeft 0.6s ease-out;
+      }
+
+      .animate-slide-right {
+        animation: slideInRight 0.6s ease-out;
+      }
+
+      .animate-scale-in {
+        animation: scaleIn 0.5s ease-out;
+      }
+
+      .animate-rotate-in {
+        animation: rotateIn 0.7s ease-out;
+      }
+
+      .animate-bounce-in {
+        animation: bounceIn 0.8s ease-out;
+      }
+
+      .animate-delay-1 {
+        animation-delay: 0.1s;
+        animation-fill-mode: both;
+      }
+
+      .animate-delay-2 {
+        animation-delay: 0.2s;
+        animation-fill-mode: both;
+      }
+
+      .animate-delay-3 {
+        animation-delay: 0.3s;
+        animation-fill-mode: both;
+      }
+
+      .animate-delay-4 {
+        animation-delay: 0.4s;
+        animation-fill-mode: both;
+      }
+
+      .animate-delay-5 {
+        animation-delay: 0.5s;
+        animation-fill-mode: both;
+      }
+
+      .slide-enter {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      .slide-enter-active {
+        opacity: 1;
+        transform: translateY(0);
+        transition: all 0.6s ease-out;
+      }
+    </style>
+  </head>
+  <body class="font-sans bg-gray-50 h-full">
+    <div class="h-full flex flex-col">
+      <!-- Header dengan Progress Bar -->
+      <header class="bg-white shadow-sm px-6 py-4">
+        <div class="flex justify-between items-center">
+          <h1 class="text-xl font-bold text-gray-800">
+            Self Development & Mindset
+          </h1>
+          <div class="flex items-center space-x-4">
+            <span class="text-sm text-gray-600"
+              >Slide <span id="currentSlide">1</span> dari
+              <span id="totalSlides">17</span></span
+            >
+            <div class="w-32 bg-gray-200 rounded-full h-2">
+              <div
+                id="progressBar"
+                class="progress-bar bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full"
+                style="width: 6.67%"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Slide Container -->
+      <main class="flex-1 relative overflow-hidden">
+        <!-- Slide 1: Title Slide -->
+        <div
+          class="slide active gradient-bg flex-col justify-center items-center text-white p-8"
+        >
+          <div class="text-center">
+            <h1 class="text-6xl font-bold mb-6 animate-fade-in">Self Development</h1>
+            <h2 class="text-4xl font-light mb-8 animate-fade-in animate-delay-1">& Mindset</h2>
+            <div class="w-24 h-1 bg-white mx-auto mb-8 animate-scale-in animate-delay-2"></div>
+            <p class="text-xl mb-6 animate-fade-in animate-delay-3">Membangun Diri Menuju Versi Terbaik</p>
+
+            <!-- Presenter Profile -->
+            <div
+              class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-6 mb-6 max-w-2xl mx-auto animate-bounce-in animate-delay-4"
+            >
+              <div class="flex items-center justify-center space-x-6">
+                <div
+                  class="bg-white bg-opacity-30 w-16 h-16 rounded-full flex items-center justify-center"
+                >
+                  <span class="text-2xl">👨‍💻</span>
+                </div>
+                <div class="text-left">
+                  <h3 class="text-2xl font-semibold mb-2">MHD ANWAR</h3>
+                  <p class="text-lg mb-1">
+                    .NET Developer - Pertamina Hulu Rokan
+                  </p>
+                  <p class="text-sm opacity-90">
+                    Mentor Education | Tech Enthusiast | Leadership Experience
+                  </p>
+                </div>
+              </div>
+              <div class="mt-4 text-sm opacity-80">
+                <p>
+                  📚 Ex-Mentor Learning X Internasional | 🏆 Multiple Leadership
+                  Roles | 💻 Backend Developer
+                </p>
+              </div>
+            </div>
+
+         
+          </div>
+        </div>
+
+        <!-- Slide 2: Photo Gallery - Transformation Journey -->
+        <div class="slide flex-col justify-center items-center p-8 bg-gradient-to-br from-slate-50 to-blue-50">
+          <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4 text-center animate-fade-in">
+              My Transformation Journey
+            </h2>
+            <p class="text-lg text-gray-600 text-center mb-8 animate-fade-in animate-delay-1">
+              From Farm to Code: Visual Story of Growth & Mindset
+            </p>
+
+            <!-- Photo Gallery Container -->
+            <div class="relative animate-scale-in animate-delay-2">
+              <!-- Gallery Viewport (shows 2 images at a time) -->
+              <div class="overflow-hidden rounded-2xl shadow-lg">
+                <div id="gallery-track" class="flex transition-transform duration-500 ease-in-out">
+                  
+                  <!-- Photo 1: Farm Background -->
+                  <div class="min-w-1/2 w-1/2 p-4">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                      <div class="h-64 bg-gray-100 flex items-center justify-center overflow-hidden">
+                        <img src="petani.png" alt="Background Pertanian" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="w-full h-full bg-gradient-to-br from-green-200 to-yellow-200 flex items-center justify-center" style="display:none;">
+                          <div class="text-center">
+                            <span class="text-6xl mb-4 block">🌾</span>
+                            <p class="text-lg font-semibold text-gray-700">Background Pertanian</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="p-4">
+                        <h4 class="font-semibold text-gray-800">BEFORE: Humble Beginning</h4>
+                        <p class="text-sm text-gray-600">Bekerja di ladang dengan mimpi besar</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Photo 2: Learning Phase -->
+                  <div class="min-w-1/2 w-1/2 p-4">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                      <div class="h-64 bg-gray-100 flex items-center justify-center overflow-hidden">
+                        <img src="coding.jpeg" alt="Self Learning" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="w-full h-full bg-gradient-to-br from-blue-200 to-purple-200 flex items-center justify-center" style="display:none;">
+                          <div class="text-center">
+                            <span class="text-6xl mb-4 block">📚</span>
+                            <p class="text-lg font-semibold text-gray-700">Self Learning</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="p-4">
+                        <h4 class="font-semibold text-gray-800">PROCESS: Learning Phase</h4>
+                        <p class="text-sm text-gray-600">Konsisten belajar coding & teknologi</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Photo 3: Training & Certification -->
+                  <div class="min-w-1/2 w-1/2 p-4">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                      <div class="h-64 bg-gray-100 flex items-center justify-center overflow-hidden">
+                        <img src="improve.JPG" alt="Training & Certification" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="w-full h-full bg-gradient-to-br from-orange-200 to-red-200 flex items-center justify-center" style="display:none;">
+                          <div class="text-center">
+                            <span class="text-6xl mb-4 block">🎓</span>
+                            <p class="text-lg font-semibold text-gray-700">Training & Certification</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="p-4">
+                        <h4 class="font-semibold text-gray-800">PROCESS: Skill Building</h4>
+                        <p class="text-sm text-gray-600">Mengikuti workshop & sertifikasi</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Photo 4: Leadership & Mentoring -->
+                  <div class="min-w-1/2 w-1/2 p-4">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                      <div class="h-64 bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center">
+                        <img src="png.png" alt="Training & Certification" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="w-full h-full bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center" style="display:none;">
+                          <span class="text-6xl mb-4 block">👥</span>
+                          <p class="text-lg font-semibold text-gray-700">Leadership & Mentoring</p>
+                          <p class="text-sm text-gray-600">Aktif berorganisasi</p>
+                        </div>
+                      </div>
+                      <div class="p-4">
+                        <h4 class="font-semibold text-gray-800">PROCESS: Leadership Development</h4>
+                        <p class="text-sm text-gray-600">Memimpin & membimbing orang lain</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="min-w-1/2 w-1/2 p-4">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                      <div class="h-64 bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center">
+                        <img src="proses.JPG" alt="Training & Certification" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="w-full h-full bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center" style="display:none;">
+                          <span class="text-6xl mb-4 block">👥</span>
+                          <p class="text-lg font-semibold text-gray-700">Leadership & Mentoring</p>
+                          <p class="text-sm text-gray-600">Kolaborasi</p>
+                        </div>
+                      </div>
+                      <div class="p-4">
+                        <h4 class="font-semibold text-gray-800">PROCESS: Leadership Development</h4>
+                        <p class="text-sm text-gray-600">Kolaborasi</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Photo 5: Professional Presentation -->
+                  <div class="min-w-1/2 w-1/2 p-4">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                      <div class="h-64 bg-gradient-to-br from-teal-200 to-cyan-200 flex items-center justify-center">
+                        <img src="presen.jpg" alt="Training & Certification" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="w-full h-full bg-gradient-to-br from-teal-200 to-cyan-200 flex items-center justify-center" style="display:none;">
+                          <span class="text-6xl mb-4 block">🎤</span>
+                          <p class="text-lg font-semibold text-gray-700">Public Speaking</p>
+                          <p class="text-sm text-gray-600">Sharing knowledge</p>
+                        </div>
+                      </div>
+                      <div class="p-4">
+                        <h4 class="font-semibold text-gray-800">GROWTH: Knowledge Sharing</h4>
+                        <p class="text-sm text-gray-600">Berbagi ilmu melalui presentasi</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Photo 6: Professional IT Career -->
+                  <div class="min-w-1/2 w-1/2 p-4">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                      <div class="h-64 bg-gradient-to-br from-emerald-200 to-green-200 flex items-center justify-center">
+                        <div class="text-center">
+                          <span class="text-6xl mb-4 block">💻</span>
+                          <p class="text-lg font-semibold text-gray-700">.NET Developer</p>
+                          <p class="text-sm text-gray-600">Pertamina Hulu Rokan</p>
+                        </div>
+                      </div>
+                      <div class="p-4">
+                        <h4 class="font-semibold text-gray-800">NOW: Professional Achievement</h4>
+                        <p class="text-sm text-gray-600">Karir sukses di multinational company</p>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Navigation Buttons -->
+              <button id="prevPhoto" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 rounded-full p-3 shadow-lg transition-all">
+                <span class="text-xl">←</span>
+              </button>
+              <button id="nextPhoto" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 rounded-full p-3 shadow-lg transition-all">
+                <span class="text-xl">→</span>
+              </button>
+            </div>
+
+            <!-- Photo Counter -->
+            <div class="text-center mt-6">
+              <div class="flex justify-center space-x-2">
+                <div id="photoIndicator-0" class="w-3 h-3 rounded-full bg-blue-500"></div>
+                <div id="photoIndicator-1" class="w-3 h-3 rounded-full bg-gray-300"></div>
+                <div id="photoIndicator-2" class="w-3 h-3 rounded-full bg-gray-300"></div>
+                <div id="photoIndicator-3" class="w-3 h-3 rounded-full bg-gray-300"></div>
+                <div id="photoIndicator-4" class="w-3 h-3 rounded-full bg-gray-300"></div>
+              </div>
+              <p class="text-sm text-gray-500 mt-2">Geser untuk melihat lebih banyak foto journey</p>
+            </div>
+
+            <!-- Key Message -->
+            <div class="mt-8 bg-gradient-to-r from-blue-50 to-purple-100 p-6 rounded-xl text-center">
+              <h4 class="text-xl font-bold text-purple-800 mb-3">🎯 Key Message</h4>
+              <p class="text-lg text-purple-700">
+                "Setiap foto ini mewakili satu langkah transformasi. <strong>Tidak ada yang instant</strong> - 
+                semua butuh proses, kesabaran, dan konsistensi!"
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: My Transformation Journey (Before/Process/Now) -->
+        <div class="slide flex-col justify-center items-center p-8 bg-white">
+          <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center animate-fade-in">
+              Transformation Story: Before → Process → Now
+            </h2>
+            <p class="text-xl text-gray-600 text-center mb-12 animate-fade-in animate-delay-1">
+              Bukti Nyata: Transformasi Melalui Mindset & Konsistensi
+            </p>
+
+            <div class="grid grid-cols-3 gap-8 items-stretch">
+              <!-- BEFORE -->
+              <div
+                class="bg-gradient-to-br from-orange-50 to-red-100 p-8 rounded-2xl text-center animate-slide-left animate-delay-2"
+              >
+                <div
+                  class="bg-red-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
+                >
+                  <span class="text-3xl">🌱</span>
+                </div>
+                <h3 class="text-2xl font-bold text-red-700 mb-4">BEFORE</h3>
+                <p class="text-lg font-semibold text-red-600 mb-4">
+                  Background Pertanian
+                </p>
+                <ul class="text-gray-700 space-y-3 text-left">
+                  <li class="bullet-point">Bekerja di sektor pertanian</li>
+                  <li class="bullet-point">Keterbatasan akses teknologi</li>
+                  <li class="bullet-point">Mimpi menjadi profesional IT</li>
+                  <li class="bullet-point">Bekal minimal namun tekad kuat</li>
+                </ul>
+                <div class="mt-6 bg-white p-4 rounded-lg">
+                  <p class="text-sm text-gray-600 italic">
+                    "Dari ladang ke coding - dimulai dari nol"
+                  </p>
+                </div>
+              </div>
+
+              <!-- PROCESS -->
+              <div
+                class="bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-2xl text-center animate-scale-in animate-delay-3"
+              >
+                <div
+                  class="bg-blue-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
+                >
+                  <span class="text-3xl">⚡</span>
+                </div>
+                <h3 class="text-2xl font-bold text-blue-700 mb-4">PROCESS</h3>
+                <p class="text-lg font-semibold text-blue-600 mb-4">
+                  Perjalanan Belajar
+                </p>
+                <ul class="text-gray-700 space-y-3 text-left">
+                  <li class="bullet-point">Belajar programming otodidak</li>
+                  <li class="bullet-point">
+                    Ikut berbagai pelatihan & sertifikasi
+                  </li>
+                  <li class="bullet-point">Aktif berorganisasi & leadership</li>
+                  <li class="bullet-point">Networking & mentoring</li>
+                  <li class="bullet-point">Konsisten practice & project</li>
+                </ul>
+                <div class="mt-6 bg-white p-4 rounded-lg">
+                  <p class="text-sm text-gray-600 italic">
+                    "Growth mindset + consistency = transformation"
+                  </p>
+                </div>
+              </div>
+
+              <!-- AFTER -->
+              <div
+                class="bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-2xl text-center animate-slide-right animate-delay-4"
+              >
+                <div
+                  class="bg-green-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
+                >
+                  <span class="text-3xl">🚀</span>
+                </div>
+                <h3 class="text-2xl font-bold text-green-700 mb-4">NOW</h3>
+                <p class="text-lg font-semibold text-green-600 mb-4">
+                  Professional IT
+                </p>
+                <ul class="text-gray-700 space-y-3 text-left">
+                  <li class="bullet-point">.NET Developer di Pertamina</li>
+                  <li class="bullet-point">
+                    Mentor di Learning X Internasional
+                  </li>
+                  <li class="bullet-point">Multiple leadership experiences</li>
+                  <li class="bullet-point">Tech enthusiast & innovator</li>
+                </ul>
+                <div class="mt-6 bg-white p-4 rounded-lg">
+                  <p class="text-sm text-gray-600 italic">
+                    "Proof that anyone can transform with the right mindset"
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Key Message -->
+            <div
+              class="mt-8 bg-gradient-to-r from-purple-50 to-pink-100 p-6 rounded-xl text-center"
+            >
+              <h4 class="text-2xl font-bold text-purple-800 mb-3">
+                🎯 Key Message
+              </h4>
+              <p class="text-lg text-purple-700">
+                "Jika saya bisa bertransformasi dari background pertanian
+                menjadi .NET Developer di perusahaan multinasional,
+                <strong>ANDA JUGA PASTI BISA!</strong> Yang dibutuhkan hanya
+                growth mindset dan konsistensi."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Agenda -->
+        <div
+          class="slide flex-col justify-center items-center p-8 bg-gradient-to-br from-gray-50 to-blue-50"
+        >
+          <div class="max-w-5xl w-full">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+              Agenda Pembahasan
+            </h2>
+            <p class="text-lg text-gray-600 text-center mb-8">
+              Roadmap Menuju Transformasi Diri
+            </p>
+
+            <div class="grid grid-cols-2 gap-8">
+              <div
+                class="bg-gradient-to-br from-blue-50 to-indigo-100 p-6 rounded-xl shadow-lg"
+              >
+                <h3 class="text-xl font-semibold text-indigo-800 mb-4">
+                  Bagian 1: Fondasi
+                </h3>
+                <ul class="space-y-2 text-gray-700">
+                  <li class="bullet-point">Pengertian Self Development</li>
+                  <li class="bullet-point">Pentingnya Mindset</li>
+                  <li class="bullet-point">Fixed vs Growth Mindset</li>
+                </ul>
+              </div>
+              <div
+                class="bg-gradient-to-br from-green-50 to-emerald-100 p-6 rounded-xl shadow-lg"
+              >
+                <h3 class="text-xl font-semibold text-emerald-800 mb-4">
+                  Bagian 2: Praktik 
+                </h3>
+                <ul class="space-y-2 text-gray-700">
+                  <li class="bullet-point">Strategi Pengembangan Diri</li>
+                  <li class="bullet-point">Membangun Kebiasaan Positif</li>
+                  <li class="bullet-point">Mengatasi Hambatan</li>
+                </ul>
+              </div>
+              <div
+                class="bg-gradient-to-br from-purple-50 to-violet-100 p-6 rounded-xl shadow-lg"
+              >
+                <h3 class="text-xl font-semibold text-violet-800 mb-4">
+                  Bagian 3: Implementasi
+                </h3>
+                <ul class="space-y-2 text-gray-700">
+                  <li class="bullet-point">Action Plan Personal</li>
+                  <li class="bullet-point">Tools & Resources</li>
+                </ul>
+              </div>
+              <div
+                class="bg-gradient-to-br from-orange-50 to-red-100 p-6 rounded-xl shadow-lg"
+              >
+                <h3 class="text-xl font-semibold text-red-800 mb-4">Penutup</h3>
+                <ul class="space-y-2 text-gray-700">
+                  <li class="bullet-point">Q&A Session</li>
+                  <li class="bullet-point">Key Takeaways</li>
+                </ul>
+              </div>
+            </div>
+
+           
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5: Apa itu Self Development -->
+        <div
+          class="slide flex-col justify-center items-center p-8 bg-gradient-to-br from-blue-50 to-indigo-100"
+        >
+          <div class="max-w-5xl w-full">
+            <h2 class="text-4xl font-bold text-indigo-800 mb-8 text-center">
+              Apa itu Self Development?
+            </h2>
+            <div class="grid grid-cols-2 gap-12 items-center">
+              <div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                  <h3 class="text-2xl font-semibold text-gray-800 mb-6">
+                    Definisi
+                  </h3>
+                  <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                    Self Development adalah proses berkelanjutan untuk
+                    meningkatkan kemampuan, keterampilan, pengetahuan, dan
+                    kualitas diri secara menyeluruh.
+                  </p>
+                  <div class="bg-indigo-50 p-4 rounded-lg">
+                    <p class="text-indigo-800 font-medium italic">
+                      "Investasi terbaik adalah investasi pada diri sendiri"
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-6">
+                  Aspek-aspek Utama
+                </h3>
+                <div class="space-y-4">
+                  <div class="bg-white p-4 rounded-xl shadow-md">
+                    <h4 class="font-semibold text-indigo-700">
+                      🧠 Mental & Emosional
+                    </h4>
+                    <p class="text-gray-600 text-sm">
+                      Kecerdasan emosional, resiliensi, self-awareness
+                    </p>
+                  </div>
+                  <div class="bg-white p-4 rounded-xl shadow-md">
+                    <h4 class="font-semibold text-green-700">
+                      💪 Fisik & Kesehatan
+                    </h4>
+                    <p class="text-gray-600 text-sm">
+                      Kebugaran, nutrisi, work-life balance
+                    </p>
+                  </div>
+                  <div class="bg-white p-4 rounded-xl shadow-md">
+                    <h4 class="font-semibold text-purple-700">
+                      🎯 Karir & Skill
+                    </h4>
+                    <p class="text-gray-600 text-sm">
+                      Hard skills, soft skills, networking
+                    </p>
+                  </div>
+                  <div class="bg-white p-4 rounded-xl shadow-md">
+                    <h4 class="font-semibold text-orange-700">
+                      🤝 Sosial & Relasi
+                    </h4>
+                    <p class="text-gray-600 text-sm">
+                      Komunikasi, empati, leadership
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Mengapa Self Development Penting -->
+        <div class="slide flex-col justify-center items-center p-8 bg-white">
+          <div class="max-w-5xl w-full">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+              Mengapa Self Development Penting?
+            </h2>
+            <div class="grid grid-cols-3 gap-8">
+              <div class="text-center">
+                <div
+                  class="bg-gradient-to-br from-blue-500 to-purple-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <span class="text-3xl">📈</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-3">
+                  Pertumbuhan Karir
+                </h3>
+                <p class="text-gray-600">
+                  Meningkatkan peluang promosi dan kesuksesan profesional
+                </p>
+              </div>
+              <div class="text-center">
+                <div
+                  class="bg-gradient-to-br from-green-500 to-teal-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <span class="text-3xl">😊</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-3">
+                  Kebahagiaan
+                </h3>
+                <p class="text-gray-600">
+                  Meningkatkan kepuasan hidup dan well-being secara keseluruhan
+                </p>
+              </div>
+              <div class="text-center">
+                <div
+                  class="bg-gradient-to-br from-orange-500 to-red-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <span class="text-3xl">🎯</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-3">
+                  Pencapaian Tujuan
+                </h3>
+                <p class="text-gray-600">
+                  Membantu mencapai goals dan impian yang telah ditetapkan
+                </p>
+              </div>
+            </div>
+            <div
+              class="mt-12 bg-gradient-to-r from-indigo-50 to-purple-50 p-8 rounded-2xl"
+            >
+              <h3 class="text-2xl font-semibold text-center text-gray-800 mb-6">
+                Statistik Menarik
+              </h3>
+              <div class="grid grid-cols-3 gap-8 text-center">
+                <div>
+                  <div class="text-3xl font-bold text-indigo-600">85%</div>
+                  <p class="text-gray-700">
+                    Kesuksesan ditentukan oleh soft skills
+                  </p>
+                </div>
+                <div>
+                  <div class="text-3xl font-bold text-purple-600">70%</div>
+                  <p class="text-gray-700">
+                    Orang yang sukses memiliki growth mindset
+                  </p>
+                </div>
+                <div>
+                  <div class="text-3xl font-bold text-pink-600">5x</div>
+                  <p class="text-gray-700">
+                    Lebih produktif dengan self-development
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5: Pentingnya Mindset -->
+        <div
+          class="slide flex-col justify-center items-center p-8 bg-gradient-to-br from-purple-50 to-pink-100"
+        >
+          <div class="max-w-5xl w-full">
+            <h2 class="text-4xl font-bold text-purple-800 mb-8 text-center">
+              Pentingnya Mindset
+            </h2>
+            <div class="grid grid-cols-2 gap-12 items-center">
+              <div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                  <h3 class="text-2xl font-semibold text-gray-800 mb-6">
+                    Apa itu Mindset?
+                  </h3>
+                  <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                    Mindset adalah sekumpulan keyakinan, asumsi, dan cara
+                    berpikir yang mempengaruhi bagaimana kita memandang dan
+                    merespons situasi dalam hidup.
+                  </p>
+                  <div class="bg-purple-50 p-4 rounded-lg">
+                    <p class="text-purple-800 font-medium">
+                      💡 Mindset = Filter mental yang menentukan persepsi dan
+                      tindakan kita
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-6">
+                  Dampak Mindset
+                </h3>
+                <div class="space-y-4">
+                  <div
+                    class="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-500"
+                  >
+                    <h4 class="font-semibold text-green-700 mb-2">
+                      Mindset Positif
+                    </h4>
+                    <ul class="text-gray-600 space-y-1">
+                      <li>• Melihat peluang dalam tantangan</li>
+                      <li>• Lebih resilient terhadap kegagalan</li>
+                      <li>• Motivasi tinggi untuk belajar</li>
+                    </ul>
+                  </div>
+                  <div
+                    class="bg-white p-6 rounded-xl shadow-md border-l-4 border-red-500"
+                  >
+                    <h4 class="font-semibold text-red-700 mb-2">
+                      Mindset Negatif
+                    </h4>
+                    <ul class="text-gray-600 space-y-1">
+                      <li>• Fokus pada hambatan dan masalah</li>
+                      <li>• Mudah menyerah saat kesulitan</li>
+                      <li>• Menghindari tantangan baru</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 6: Fixed vs Growth Mindset -->
+        <div class="slide flex-col justify-center items-center p-8 bg-white">
+          <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+              Fixed vs Growth Mindset
+            </h2>
+            <div class="grid grid-cols-2 gap-8">
+              <div
+                class="bg-gradient-to-br from-red-50 to-orange-100 p-8 rounded-2xl"
+              >
+                <div class="text-center mb-6">
+                  <div
+                    class="bg-red-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
+                  >
+                    <span class="text-2xl">🚫</span>
+                  </div>
+                  <h3 class="text-2xl font-bold text-red-700">Fixed Mindset</h3>
+                  <p class="text-red-600 italic">"Kemampuan saya terbatas"</p>
+                </div>
+                <div class="space-y-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-2">
+                      Karakteristik:
+                    </h4>
+                    <ul class="text-gray-600 space-y-1 text-sm">
+                      <li>• Percaya kemampuan tidak bisa berubah</li>
+                      <li>• Menghindari tantangan</li>
+                      <li>• Menyerah mudah saat kesulitan</li>
+                      <li>• Melihat usaha sebagai tanda kelemahan</li>
+                      <li>• Mengabaikan feedback negatif</li>
+                      <li>• Merasa terancam oleh kesuksesan orang lain</li>
+                    </ul>
+                  </div>
+                  <div class="bg-red-100 p-3 rounded-lg">
+                    <p class="text-red-800 text-sm font-medium">
+                      Hasil: Plateau awal, pencapaian terbatas
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-2xl"
+              >
+                <div class="text-center mb-6">
+                  <div
+                    class="bg-green-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
+                  >
+                    <span class="text-2xl">🌱</span>
+                  </div>
+                  <h3 class="text-2xl font-bold text-green-700">
+                    Growth Mindset
+                  </h3>
+                  <p class="text-green-600 italic">"Saya bisa berkembang"</p>
+                </div>
+                <div class="space-y-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-2">
+                      Karakteristik:
+                    </h4>
+                    <ul class="text-gray-600 space-y-1 text-sm">
+                      <li>• Percaya kemampuan bisa dikembangkan</li>
+                      <li>• Menyambut tantangan</li>
+                      <li>• Gigih dalam menghadapi rintangan</li>
+                      <li>• Melihat usaha sebagai jalan menuju mastery</li>
+                      <li>• Belajar dari kritik</li>
+                      <li>• Terinspirasi oleh kesuksesan orang lain</li>
+                    </ul>
+                  </div>
+                  <div class="bg-green-100 p-3 rounded-lg">
+                    <p class="text-green-800 text-sm font-medium">
+                      Hasil: Level pencapaian yang lebih tinggi
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="mt-8 bg-gradient-to-r from-blue-50 to-indigo-100 p-6 rounded-xl text-center"
+            >
+              <h4 class="text-xl font-semibold text-indigo-800 mb-3">
+                Kunci Transformasi
+              </h4>
+              <p class="text-indigo-700">
+                Mindset bukanlah sesuatu yang tetap - kita bisa mengubahnya
+                dengan kesadaran dan latihan!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 7: Strategi Pengembangan Diri -->
+        <div
+          class="slide flex-col justify-center items-center p-8 bg-gradient-to-br from-indigo-50 to-blue-100"
+        >
+          <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold text-indigo-800 mb-8 text-center">
+              Strategi Pengembangan Diri
+            </h2>
+            <div class="grid grid-cols-2 gap-8">
+              <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <div class="flex items-center mb-4">
+                    <div
+                      class="bg-blue-500 w-10 h-10 rounded-full flex items-center justify-center mr-4"
+                    >
+                      <span class="text-white font-bold">1</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">
+                      Self Assessment
+                    </h3>
+                  </div>
+                  <ul class="text-gray-600 space-y-2">
+                    <li class="bullet-point">
+                      Identifikasi kekuatan dan kelemahan
+                    </li>
+                    <li class="bullet-point">Evaluasi nilai-nilai personal</li>
+                    <li class="bullet-point">
+                      Analisis gap antara kondisi saat ini vs target
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <div class="flex items-center mb-4">
+                    <div
+                      class="bg-green-500 w-10 h-10 rounded-full flex items-center justify-center mr-4"
+                    >
+                      <span class="text-white font-bold">2</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">
+                      Goal Setting SMART
+                    </h3>
+                  </div>
+                  <div class="bg-green-50 p-4 rounded-lg">
+                    <ul class="text-gray-700 space-y-1">
+                      <li><strong>S</strong>pecific - Jelas dan spesifik</li>
+                      <li><strong>M</strong>easurable - Dapat diukur</li>
+                      <li><strong>A</strong>chievable - Dapat dicapai</li>
+                      <li><strong>R</strong>elevant - Relevan dengan visi</li>
+                      <li><strong>T</strong>ime-bound - Ada deadline</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <div class="flex items-center mb-4">
+                    <div
+                      class="bg-purple-500 w-10 h-10 rounded-full flex items-center justify-center mr-4"
+                    >
+                      <span class="text-white font-bold">3</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">
+                      Continuous Learning
+                    </h3>
+                  </div>
+                  <ul class="text-gray-600 space-y-2">
+                    <li class="bullet-point">
+                      Baca buku minimal 15 menit/hari
+                    </li>
+                    <li class="bullet-point">
+                      Ikuti kursus online atau workshop
+                    </li>
+                    <li class="bullet-point">Cari mentor atau role model</li>
+                    <li class="bullet-point">Join komunitas yang relevan</li>
+                  </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <div class="flex items-center mb-4">
+                    <div
+                      class="bg-orange-500 w-10 h-10 rounded-full flex items-center justify-center mr-4"
+                    >
+                      <span class="text-white font-bold">4</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">
+                      Practice & Reflection
+                    </h3>
+                  </div>
+                  <ul class="text-gray-600 space-y-2">
+                    <li class="bullet-point">Terapkan ilmu yang dipelajari</li>
+                    <li class="bullet-point">Refleksi harian/mingguan</li>
+                    <li class="bullet-point">Dokumentasikan progress</li>
+                    <li class="bullet-point">Adjust strategi jika perlu</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 8: Membangun Kebiasaan Positif -->
+        <div class="slide flex-col justify-center items-center p-8 bg-white">
+          <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+              Membangun Kebiasaan Positif
+            </h2>
+            <div class="grid grid-cols-3 gap-8 mb-8">
+              <div class="text-center">
+                <div
+                  class="bg-gradient-to-br from-blue-500 to-indigo-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <span class="text-3xl">🎯</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-3">
+                  Cue (Pemicu)
+                </h3>
+                <p class="text-gray-600">Trigger yang memulai kebiasaan</p>
+              </div>
+              <div class="text-center">
+                <div
+                  class="bg-gradient-to-br from-green-500 to-emerald-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <span class="text-3xl">⚡</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-3">
+                  Routine (Rutinitas)
+                </h3>
+                <p class="text-gray-600">Tindakan yang dilakukan</p>
+              </div>
+              <div class="text-center">
+                <div
+                  class="bg-gradient-to-br from-purple-500 to-pink-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <span class="text-3xl">🎁</span>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-3">
+                  Reward (Hadiah)
+                </h3>
+                <p class="text-gray-600">Manfaat yang diperoleh</p>
+              </div>
+            </div>
+
+            <div
+              class="bg-gradient-to-r from-gray-50 to-blue-50 p-8 rounded-2xl"
+            >
+              <h3 class="text-2xl font-semibold text-center text-gray-800 mb-6">
+                Contoh Implementasi
+              </h3>
+              <div class="grid grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                  <h4 class="text-lg font-semibold text-blue-700 mb-4">
+                    Kebiasaan Membaca
+                  </h4>
+                  <div class="space-y-3">
+                    <div class="flex items-center">
+                      <span
+                        class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium mr-3"
+                        >Cue</span
+                      >
+                      <span class="text-gray-700">Setelah minum kopi pagi</span>
+                    </div>
+                    <div class="flex items-center">
+                      <span
+                        class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium mr-3"
+                        >Routine</span
+                      >
+                      <span class="text-gray-700">Baca 10 halaman buku</span>
+                    </div>
+                    <div class="flex items-center">
+                      <span
+                        class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium mr-3"
+                        >Reward</span
+                      >
+                      <span class="text-gray-700">Catat insight di jurnal</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                  <h4 class="text-lg font-semibold text-green-700 mb-4">
+                    Kebiasaan Olahraga
+                  </h4>
+                  <div class="space-y-3">
+                    <div class="flex items-center">
+                      <span
+                        class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium mr-3"
+                        >Cue</span
+                      >
+                      <span class="text-gray-700">Alarm jam 6 pagi</span>
+                    </div>
+                    <div class="flex items-center">
+                      <span
+                        class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium mr-3"
+                        >Routine</span
+                      >
+                      <span class="text-gray-700">Jogging 30 menit</span>
+                    </div>
+                    <div class="flex items-center">
+                      <span
+                        class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium mr-3"
+                        >Reward</span
+                      >
+                      <span class="text-gray-700">Smoothie favorit</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="mt-6 bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-400"
+              >
+                <p class="text-yellow-800 font-medium">
+                  💡 Tips: Mulai dengan kebiasaan kecil (2 menit rule) dan
+                  konsisten selama 21-66 hari!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 9: Mengatasi Hambatan -->
+        <div
+          class="slide flex-col justify-center items-center p-8 bg-gradient-to-br from-red-50 to-pink-100"
+        >
+          <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold text-red-800 mb-8 text-center">
+              Mengatasi Hambatan dalam Self Development
+            </h2>
+            <div class="grid grid-cols-2 gap-8">
+              <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <h3 class="text-xl font-semibold text-red-700 mb-4">
+                    🚧 Hambatan Umum
+                  </h3>
+                  <ul class="space-y-3">
+                    <li class="flex items-start">
+                      <span
+                        class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm font-medium mr-3 mt-0.5"
+                        >1</span
+                      >
+                      <div>
+                        <strong class="text-gray-800">Prokrastinasi</strong>
+                        <p class="text-gray-600 text-sm">
+                          Menunda-nunda tindakan penting
+                        </p>
+                      </div>
+                    </li>
+                    <li class="flex items-start">
+                      <span
+                        class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm font-medium mr-3 mt-0.5"
+                        >2</span
+                      >
+                      <div>
+                        <strong class="text-gray-800">Fear of Failure</strong>
+                        <p class="text-gray-600 text-sm">
+                          Takut gagal dan keluar dari comfort zone
+                        </p>
+                      </div>
+                    </li>
+                    <li class="flex items-start">
+                      <span
+                        class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm font-medium mr-3 mt-0.5"
+                        >3</span
+                      >
+                      <div>
+                        <strong class="text-gray-800">Lack of Time</strong>
+                        <p class="text-gray-600 text-sm">
+                          Merasa tidak punya waktu untuk berkembang
+                        </p>
+                      </div>
+                    </li>
+                    <li class="flex items-start">
+                      <span
+                        class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm font-medium mr-3 mt-0.5"
+                        >4</span
+                      >
+                      <div>
+                        <strong class="text-gray-800">Perfectionism</strong>
+                        <p class="text-gray-600 text-sm">
+                          Ingin sempurna sehingga tidak mulai-mulai
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <h3 class="text-xl font-semibold text-green-700 mb-4">
+                    💡 Strategi Mengatasi
+                  </h3>
+                  <ul class="space-y-3">
+                    <li class="flex items-start">
+                      <span
+                        class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-medium mr-3 mt-0.5"
+                        >✓</span
+                      >
+                      <div>
+                        <strong class="text-gray-800">Break it Down</strong>
+                        <p class="text-gray-600 text-sm">
+                          Pecah tujuan besar menjadi langkah kecil
+                        </p>
+                      </div>
+                    </li>
+                    <li class="flex items-start">
+                      <span
+                        class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-medium mr-3 mt-0.5"
+                        >✓</span
+                      >
+                      <div>
+                        <strong class="text-gray-800">Reframe Failure</strong>
+                        <p class="text-gray-600 text-sm">
+                          Lihat kegagalan sebagai pembelajaran
+                        </p>
+                      </div>
+                    </li>
+                    <li class="flex items-start">
+                      <span
+                        class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-medium mr-3 mt-0.5"
+                        >✓</span
+                      >
+                      <div>
+                        <strong class="text-gray-800">Time Blocking</strong>
+                        <p class="text-gray-600 text-sm">
+                          Jadwalkan waktu khusus untuk development
+                        </p>
+                      </div>
+                    </li>
+                    <li class="flex items-start">
+                      <span
+                        class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-medium mr-3 mt-0.5"
+                        >✓</span
+                      >
+                      <div>
+                        <strong class="text-gray-800"
+                          >Progress over Perfection</strong
+                        >
+                        <p class="text-gray-600 text-sm">
+                          Fokus pada kemajuan, bukan kesempurnaan
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="mt-8 bg-gradient-to-r from-blue-50 to-indigo-100 p-6 rounded-xl"
+            >
+              <h4
+                class="text-xl font-semibold text-indigo-800 mb-4 text-center"
+              >
+                Teknik 5-Minute Rule
+              </h4>
+              <div class="grid grid-cols-3 gap-6 text-center">
+                <div>
+                  <div
+                    class="bg-indigo-500 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2"
+                  >
+                    <span class="text-white font-bold">1</span>
+                  </div>
+                  <p class="text-indigo-700 font-medium">Commit 5 menit saja</p>
+                </div>
+                <div>
+                  <div
+                    class="bg-indigo-500 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2"
+                  >
+                    <span class="text-white font-bold">2</span>
+                  </div>
+                  <p class="text-indigo-700 font-medium">Mulai tanpa tekanan</p>
+                </div>
+                <div>
+                  <div
+                    class="bg-indigo-500 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2"
+                  >
+                    <span class="text-white font-bold">3</span>
+                  </div>
+                  <p class="text-indigo-700 font-medium">
+                    Momentum akan terbentuk
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 10: Action Plan Personal -->
+        <div class="slide flex-col justify-center items-center p-8 bg-white">
+          <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+              Action Plan Personal
+            </h2>
+            <div class="grid grid-cols-2 gap-8">
+              <div
+                class="bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-2xl"
+              >
+                <h3 class="text-2xl font-semibold text-indigo-800 mb-6">
+                  Template Perencanaan
+                </h3>
+                <div class="space-y-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-2">
+                      1. Area Fokus (Pilih 1-2)
+                    </h4>
+                    <ul class="text-gray-600 text-sm space-y-1">
+                      <li>□ Karir & Profesional</li>
+                      <li>□ Kesehatan & Fitness</li>
+                      <li>□ Hubungan & Komunikasi</li>
+                      <li>□ Keuangan & Investasi</li>
+                      <li>□ Spiritual & Mental</li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-2">
+                      2. Tujuan SMART
+                    </h4>
+                    <div class="text-gray-600 text-sm space-y-1">
+                      <p><strong>Specific:</strong> _________________</p>
+                      <p><strong>Measurable:</strong> _________________</p>
+                      <p><strong>Achievable:</strong> _________________</p>
+                      <p><strong>Relevant:</strong> _________________</p>
+                      <p><strong>Time-bound:</strong> _________________</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-2xl"
+              >
+                <h3 class="text-2xl font-semibold text-emerald-800 mb-6">
+                  Rencana Tindakan
+                </h3>
+                <div class="space-y-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-2">
+                      3. Kebiasaan Harian
+                    </h4>
+                    <div class="text-gray-600 text-sm space-y-2">
+                      <p>Pagi: _________________________</p>
+                      <p>Siang: _________________________</p>
+                      <p>Malam: _________________________</p>
+                    </div>
+                  </div>
+
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-2">
+                      4. Milestone Mingguan
+                    </h4>
+                    <div class="text-gray-600 text-sm space-y-1">
+                      <p>Minggu 1: ____________________</p>
+                      <p>Minggu 2: ____________________</p>
+                      <p>Minggu 3: ____________________</p>
+                      <p>Minggu 4: ____________________</p>
+                    </div>
+                  </div>
+
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-2">
+                      5. Sistem Reward
+                    </h4>
+                    <div class="text-gray-600 text-sm">
+                      <p>Reward harian: ________________</p>
+                      <p>Reward mingguan: ______________</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="mt-8 bg-gradient-to-r from-yellow-50 to-orange-100 p-6 rounded-xl text-center"
+            >
+              <h4 class="text-xl font-semibold text-orange-800 mb-3">
+                💡 Tips Sukses
+              </h4>
+              <p class="text-orange-700">
+                Tulis rencana ini dan tempel di tempat yang mudah terlihat.
+                Review dan adjust setiap minggu!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 11: Tools & Resources -->
+        <div
+          class="slide flex-col justify-center items-center p-8 bg-gradient-to-br from-purple-50 to-indigo-100"
+        >
+          <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold text-purple-800 mb-8 text-center">
+              Tools & Resources
+            </h2>
+            <div class="grid grid-cols-3 gap-8">
+              <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="text-center mb-4">
+                  <div
+                    class="bg-blue-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3"
+                  >
+                    <span class="text-2xl">📱</span>
+                  </div>
+                  <h3 class="text-xl font-semibold text-gray-800">
+                    Apps & Digital Tools
+                  </h3>
+                </div>
+                <ul class="space-y-2 text-gray-600">
+                  <li class="bullet-point">
+                    <strong>Habit Tracker:</strong> Habitica, Streaks
+                  </li>
+                  <li class="bullet-point">
+                    <strong>Goal Setting:</strong> Todoist, Notion
+                  </li>
+                  <li class="bullet-point">
+                    <strong>Learning:</strong> Coursera, Udemy
+                  </li>
+                  <li class="bullet-point">
+                    <strong>Reading:</strong> Kindle, Audible
+                  </li>
+                  <li class="bullet-point">
+                    <strong>Meditation:</strong> Headspace, Calm
+                  </li>
+                </ul>
+              </div>
+
+              <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="text-center mb-4">
+                  <div
+                    class="bg-green-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3"
+                  >
+                    <span class="text-2xl">📚</span>
+                  </div>
+                  <h3 class="text-xl font-semibold text-gray-800">
+                    Buku Rekomendasi
+                  </h3>
+                </div>
+                <ul class="space-y-2 text-gray-600 text-sm">
+                  <li class="bullet-point">"Atomic Habits" - James Clear</li>
+                  <li class="bullet-point">"Mindset" - Carol Dweck</li>
+                  <li class="bullet-point">"The 7 Habits" - Stephen Covey</li>
+                  <li class="bullet-point">
+                    "Think and Grow Rich" - Napoleon Hill
+                  </li>
+                  <li class="bullet-point">
+                    "The Power of Now" - Eckhart Tolle
+                  </li>
+                </ul>
+              </div>
+
+              <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="text-center mb-4">
+                  <div
+                    class="bg-orange-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3"
+                  >
+                    <span class="text-2xl">🎯</span>
+                  </div>
+                  <h3 class="text-xl font-semibold text-gray-800">
+                    Teknik & Framework
+                  </h3>
+                </div>
+                <ul class="space-y-2 text-gray-600 text-sm">
+                  <li class="bullet-point">
+                    <strong>Pomodoro:</strong> Fokus 25 menit
+                  </li>
+                  <li class="bullet-point">
+                    <strong>SWOT Analysis:</strong> Evaluasi diri
+                  </li>
+                  <li class="bullet-point">
+                    <strong>Eisenhower Matrix:</strong> Prioritas
+                  </li>
+                  <li class="bullet-point">
+                    <strong>Journaling:</strong> Refleksi harian
+                  </li>
+                  <li class="bullet-point">
+                    <strong>Mind Mapping:</strong> Brainstorming
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-2 gap-8">
+              <div
+                class="bg-gradient-to-r from-blue-50 to-cyan-100 p-6 rounded-xl"
+              >
+                <h4 class="text-lg font-semibold text-blue-800 mb-3">
+                  🌐 Online Communities
+                </h4>
+                <ul class="text-blue-700 space-y-1 text-sm">
+                  <li>• LinkedIn Learning Groups</li>
+                  <li>• Reddit: r/getmotivated, r/selfimprovement</li>
+                  <li>• Facebook: Self Development Indonesia</li>
+                  <li>• Telegram: Productivity & Growth</li>
+                </ul>
+              </div>
+
+              <div
+                class="bg-gradient-to-r from-green-50 to-teal-100 p-6 rounded-xl"
+              >
+                <h4 class="text-lg font-semibold text-green-800 mb-3">
+                  🎓 Learning Platforms
+                </h4>
+                <ul class="text-green-700 space-y-1 text-sm">
+                  <li>• Skill Academy by Ruangguru</li>
+                  <li>• Dicoding (Tech Skills)</li>
+                  <li>• Zenius (General Knowledge)</li>
+                  <li>• YouTube Channels: TEDx, Motivasi</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 12: Studi Kasus -->
+        <div class="slide flex-col justify-center items-center p-8 bg-white">
+          <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+              Studi Kasus: Transformasi Nyata
+            </h2>
+            <div class="grid grid-cols-2 gap-8">
+              <div
+                class="bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-2xl"
+              >
+                <div class="text-center mb-6">
+                  <div
+                    class="bg-blue-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"
+                  >
+                    <span class="text-3xl">👨‍💼</span>
+                  </div>
+                  <h3 class="text-2xl font-bold text-blue-800">
+                    Kasus A: Andi (28)
+                  </h3>
+                  <p class="text-blue-600">Staff Admin → Team Leader</p>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold text-red-700 mb-2">
+                      ❌ Kondisi Awal
+                    </h4>
+                    <ul class="text-gray-600 text-sm space-y-1">
+                      <li>• Stuck di posisi yang sama 3 tahun</li>
+                      <li>• Kurang percaya diri untuk memimpin</li>
+                      <li>• Skill komunikasi terbatas</li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold text-blue-700 mb-2">
+                      🎯 Action Plan
+                    </h4>
+                    <ul class="text-gray-600 text-sm space-y-1">
+                      <li>• Ikut kursus leadership online</li>
+                      <li>• Join Toastmasters untuk public speaking</li>
+                      <li>• Volunteer jadi koordinator project</li>
+                      <li>• Baca 1 buku leadership/bulan</li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold text-green-700 mb-2">
+                      ✅ Hasil (8 bulan)
+                    </h4>
+                    <ul class="text-gray-600 text-sm space-y-1">
+                      <li>• Promosi jadi Team Leader</li>
+                      <li>• Salary naik 40%</li>
+                      <li>• Confidence level meningkat drastis</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="bg-gradient-to-br from-pink-50 to-rose-100 p-8 rounded-2xl"
+              >
+                <div class="text-center mb-6">
+                  <div
+                    class="bg-pink-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"
+                  >
+                    <span class="text-3xl">👩‍💻</span>
+                  </div>
+                  <h3 class="text-2xl font-bold text-pink-800">
+                    Kasus B: Sari (25)
+                  </h3>
+                  <p class="text-pink-600">Fresh Graduate → Digital Marketer</p>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold text-red-700 mb-2">
+                      ❌ Kondisi Awal
+                    </h4>
+                    <ul class="text-gray-600 text-sm space-y-1">
+                      <li>• Sulit dapat kerja sesuai passion</li>
+                      <li>• Zero experience di digital marketing</li>
+                      <li>• Ragu dengan kemampuan diri</li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold text-pink-700 mb-2">
+                      🎯 Action Plan
+                    </h4>
+                    <ul class="text-gray-600 text-sm space-y-1">
+                      <li>• Belajar Google Ads & Facebook Ads</li>
+                      <li>• Buat portfolio dengan project pribadi</li>
+                      <li>• Magang di startup (unpaid)</li>
+                      <li>• Aktif di komunitas digital marketing</li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold text-green-700 mb-2">
+                      ✅ Hasil (6 bulan)
+                    </h4>
+                    <ul class="text-gray-600 text-sm space-y-1">
+                      <li>• Hired sebagai Digital Marketing Specialist</li>
+                      <li>• Portfolio yang impressive</li>
+                      <li>• Network luas di industri</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="mt-8 bg-gradient-to-r from-yellow-50 to-orange-100 p-6 rounded-xl text-center"
+            >
+              <h4 class="text-xl font-semibold text-orange-800 mb-3">
+                🔑 Key Success Factors
+              </h4>
+              <div class="grid grid-cols-3 gap-6 text-orange-700">
+                <div>
+                  <strong>Consistency</strong>
+                  <p class="text-sm">Konsisten belajar & berlatih</p>
+                </div>
+                <div>
+                  <strong>Action-Oriented</strong>
+                  <p class="text-sm">Tidak hanya teori, tapi praktek</p>
+                </div>
+                <div>
+                  <strong>Growth Mindset</strong>
+                  <p class="text-sm">Percaya bisa berkembang</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 13: Measuring Progress -->
+        <div
+          class="slide flex-col justify-center items-center p-8 bg-gradient-to-br from-green-50 to-teal-100"
+        >
+          <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold text-teal-800 mb-8 text-center">
+              Mengukur Progress & Evaluasi
+            </h2>
+            <div class="grid grid-cols-2 gap-8">
+              <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <h3 class="text-xl font-semibold text-teal-700 mb-4">
+                    📊 Metrik Kuantitatif
+                  </h3>
+                  <ul class="space-y-3">
+                    <li class="flex items-center">
+                      <div
+                        class="bg-teal-100 w-8 h-8 rounded-full flex items-center justify-center mr-3"
+                      >
+                        <span class="text-teal-800 text-sm font-bold">1</span>
+                      </div>
+                      <div>
+                        <strong class="text-gray-800">Habit Streak</strong>
+                        <p class="text-gray-600 text-sm">
+                          Berapa hari berturut-turut konsisten
+                        </p>
+                      </div>
+                    </li>
+                    <li class="flex items-center">
+                      <div
+                        class="bg-teal-100 w-8 h-8 rounded-full flex items-center justify-center mr-3"
+                      >
+                        <span class="text-teal-800 text-sm font-bold">2</span>
+                      </div>
+                      <div>
+                        <strong class="text-gray-800">Skill Level</strong>
+                        <p class="text-gray-600 text-sm">
+                          Rating 1-10 untuk setiap skill
+                        </p>
+                      </div>
+                    </li>
+                    <li class="flex items-center">
+                      <div
+                        class="bg-teal-100 w-8 h-8 rounded-full flex items-center justify-center mr-3"
+                      >
+                        <span class="text-teal-800 text-sm font-bold">3</span>
+                      </div>
+                      <div>
+                        <strong class="text-gray-800">Goal Achievement</strong>
+                        <p class="text-gray-600 text-sm">
+                          Persentase target yang tercapai
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <h3 class="text-xl font-semibold text-blue-700 mb-4">
+                    📝 Metrik Kualitatif
+                  </h3>
+                  <ul class="space-y-3">
+                    <li class="flex items-center">
+                      <div
+                        class="bg-blue-100 w-8 h-8 rounded-full flex items-center justify-center mr-3"
+                      >
+                        <span class="text-blue-800 text-sm font-bold">A</span>
+                      </div>
+                      <div>
+                        <strong class="text-gray-800">Self-Reflection</strong>
+                        <p class="text-gray-600 text-sm">
+                          Jurnal harian tentang perasaan & insight
+                        </p>
+                      </div>
+                    </li>
+                    <li class="flex items-center">
+                      <div
+                        class="bg-blue-100 w-8 h-8 rounded-full flex items-center justify-center mr-3"
+                      >
+                        <span class="text-blue-800 text-sm font-bold">B</span>
+                      </div>
+                      <div>
+                        <strong class="text-gray-800">Feedback 360°</strong>
+                        <p class="text-gray-600 text-sm">
+                          Input dari atasan, rekan, bawahan
+                        </p>
+                      </div>
+                    </li>
+                    <li class="flex items-center">
+                      <div
+                        class="bg-blue-100 w-8 h-8 rounded-full flex items-center justify-center mr-3"
+                      >
+                        <span class="text-blue-800 text-sm font-bold">C</span>
+                      </div>
+                      <div>
+                        <strong class="text-gray-800">Energy Level</strong>
+                        <p class="text-gray-600 text-sm">
+                          Tingkat energi & motivasi harian
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <h3 class="text-xl font-semibold text-purple-700 mb-4">
+                    🔄 Siklus Evaluasi
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                      <h4 class="font-semibold text-purple-800 mb-2">
+                        Harian (5 menit)
+                      </h4>
+                      <ul class="text-gray-600 text-sm space-y-1">
+                        <li>• Apakah saya konsisten hari ini?</li>
+                        <li>• Apa yang berjalan baik?</li>
+                        <li>• Apa yang perlu diperbaiki besok?</li>
+                      </ul>
+                    </div>
+
+                    <div class="bg-indigo-50 p-4 rounded-lg">
+                      <h4 class="font-semibold text-indigo-800 mb-2">
+                        Mingguan (15 menit)
+                      </h4>
+                      <ul class="text-gray-600 text-sm space-y-1">
+                        <li>• Review progress vs target</li>
+                        <li>• Identifikasi pattern & trend</li>
+                        <li>• Adjust strategi jika perlu</li>
+                      </ul>
+                    </div>
+
+                    <div class="bg-green-50 p-4 rounded-lg">
+                      <h4 class="font-semibold text-green-800 mb-2">
+                        Bulanan (30 menit)
+                      </h4>
+                      <ul class="text-gray-600 text-sm space-y-1">
+                        <li>• Evaluasi pencapaian goal</li>
+                        <li>• Celebrate wins & learn from setbacks</li>
+                        <li>• Set target bulan berikutnya</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="mt-8 bg-gradient-to-r from-orange-50 to-red-100 p-6 rounded-xl"
+            >
+              <h4 class="text-xl font-semibold text-red-800 mb-4 text-center">
+                ⚠️ Red Flags: Kapan Harus Pivot?
+              </h4>
+              <div class="grid grid-cols-3 gap-6 text-center">
+                <div>
+                  <div class="text-2xl mb-2">📉</div>
+                  <p class="text-red-700 font-medium">
+                    Progress stagnan > 1 bulan
+                  </p>
+                </div>
+                <div>
+                  <div class="text-2xl mb-2">😴</div>
+                  <p class="text-red-700 font-medium">
+                    Kehilangan motivasi terus-menerus
+                  </p>
+                </div>
+                <div>
+                  <div class="text-2xl mb-2">🎯</div>
+                  <p class="text-red-700 font-medium">
+                    Goal tidak lagi relevan
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 14: Key Takeaways -->
+        <div
+          class="slide flex-col justify-center items-center p-8 bg-gradient-to-br from-indigo-50 to-purple-100"
+        >
+          <div class="max-w-6xl w-full">
+            <h2 class="text-4xl font-bold text-indigo-800 mb-8 text-center">
+              Key Takeaways
+            </h2>
+            <div class="grid grid-cols-2 gap-8">
+              <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <div class="flex items-center mb-4">
+                    <div
+                      class="bg-indigo-500 w-12 h-12 rounded-full flex items-center justify-center mr-4"
+                    >
+                      <span class="text-white text-xl">🧠</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">
+                      Mindset is Everything
+                    </h3>
+                  </div>
+                  <p class="text-gray-600">
+                    Growth mindset adalah fondasi dari semua pengembangan diri.
+                    Percaya bahwa kemampuan bisa dikembangkan adalah langkah
+                    pertama menuju kesuksesan.
+                  </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <div class="flex items-center mb-4">
+                    <div
+                      class="bg-green-500 w-12 h-12 rounded-full flex items-center justify-center mr-4"
+                    >
+                      <span class="text-white text-xl">🔄</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">
+                      Consistency Beats Perfection
+                    </h3>
+                  </div>
+                  <p class="text-gray-600">
+                    Lebih baik melakukan sedikit tapi konsisten daripada banyak
+                    tapi tidak teratur. Small daily improvements lead to big
+                    results.
+                  </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <div class="flex items-center mb-4">
+                    <div
+                      class="bg-purple-500 w-12 h-12 rounded-full flex items-center justify-center mr-4"
+                    >
+                      <span class="text-white text-xl">🎯</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">
+                      Focus on Process
+                    </h3>
+                  </div>
+                  <p class="text-gray-600">
+                    Fokus pada proses dan sistem, bukan hanya hasil. Kebiasaan
+                    yang baik akan menghasilkan outcome yang baik secara
+                    otomatis.
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <div class="flex items-center mb-4">
+                    <div
+                      class="bg-orange-500 w-12 h-12 rounded-full flex items-center justify-center mr-4"
+                    >
+                      <span class="text-white text-xl">📚</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">
+                      Never Stop Learning
+                    </h3>
+                  </div>
+                  <p class="text-gray-600">
+                    Dunia terus berubah dengan cepat. Continuous learning adalah
+                    kunci untuk tetap relevan dan terus berkembang di era
+                    digital ini.
+                  </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <div class="flex items-center mb-4">
+                    <div
+                      class="bg-red-500 w-12 h-12 rounded-full flex items-center justify-center mr-4"
+                    >
+                      <span class="text-white text-xl">💪</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">
+                      Embrace Discomfort
+                    </h3>
+                  </div>
+                  <p class="text-gray-600">
+                    Pertumbuhan terjadi di luar comfort zone. Jangan takut
+                    mengambil tantangan baru dan belajar dari kegagalan.
+                  </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                  <div class="flex items-center mb-4">
+                    <div
+                      class="bg-teal-500 w-12 h-12 rounded-full flex items-center justify-center mr-4"
+                    >
+                      <span class="text-white text-xl">🤝</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">
+                      Build Your Network
+                    </h3>
+                  </div>
+                  <p class="text-gray-600">
+                    Surround yourself dengan orang-orang yang mendukung
+                    pertumbuhan Anda. Network yang kuat adalah aset berharga
+                    untuk pengembangan karir.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="mt-8 bg-gradient-to-r from-yellow-50 to-orange-100 p-8 rounded-2xl text-center"
+            >
+              <h4 class="text-2xl font-bold text-orange-800 mb-4">
+                🚀 Your Journey Starts NOW!
+              </h4>
+              <p class="text-lg text-orange-700 mb-4">
+                "The best time to plant a tree was 20 years ago. The second best
+                time is now."
+              </p>
+              <p class="text-orange-600">
+                Jangan tunggu kondisi sempurna. Mulai dengan langkah kecil hari
+                ini juga!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 15: Q&A & Closing -->
+        <div
+          class="slide gradient-bg flex-col justify-center items-center text-white p-8"
+        >
+          <div class="text-center">
+            <h1 class="text-5xl font-bold mb-6">Thank You!</h1>
+            <div class="w-24 h-1 bg-white mx-auto mb-8"></div>
+            <h2 class="text-3xl font-light mb-8">Q&A Session</h2>
+            <div class="bg-white bg-opacity-20 p-8 rounded-2xl mb-8">
+              <h3 class="text-2xl font-semibold mb-4">Mari Berdiskusi!</h3>
+              <p class="text-lg mb-4">Silakan ajukan pertanyaan tentang:</p>
+              <ul class="text-left max-w-md mx-auto space-y-2">
+                <li>• Strategi pengembangan diri yang spesifik</li>
+                <li>• Cara mengatasi hambatan personal</li>
+                <li>• Tips membangun kebiasaan positif</li>
+                <li>• Rekomendasi tools dan resources</li>
+              </ul>
+            </div>
+            <div class="text-lg">
+              <p class="mb-2">�‍💻 MHD ANWAR - .NET Developer</p>
+              <p class="mb-2">🏢 Pertamina Hulu Rokan</p>
+              <p class="mb-2">� Contact: anwarjihad_ (Instagram)</p>
+              <p>🎓 Mentor Education & Tech Enthusiast</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Navigation Controls -->
+      <footer class="bg-white border-t px-6 py-4">
+        <div class="flex justify-between items-center">
+          <button
+            id="prevBtn"
+            class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors"
+          >
+            ← Previous
+          </button>
+          <div class="flex space-x-2">
+            <button
+              class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+              onclick="toggleFullscreen()"
+            >
+              Fullscreen
+            </button>
+            <button
+              class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+              onclick="printSlides()"
+            >
+              Print
+            </button>
+          </div>
+          <button
+            id="nextBtn"
+            class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition-colors"
+          >
+            Next →
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      let currentSlideIndex = 0;
+      const slides = document.querySelectorAll('.slide');
+      const totalSlides = slides.length;
+
+      document.getElementById('totalSlides').textContent = totalSlides;
+
+      function showSlide(index) {
+        // Add exit animation to current slide
+        const currentSlide = document.querySelector('.slide.active');
+        if (currentSlide) {
+          currentSlide.style.opacity = '0';
+          currentSlide.style.transform = 'translateY(-20px)';
+          
+          setTimeout(() => {
+            slides.forEach((slide) => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            
+            // Add entrance animation to new slide
+            const newSlide = slides[index];
+            newSlide.style.opacity = '0';
+            newSlide.style.transform = 'translateY(20px)';
+            
+            // Trigger reflow
+            newSlide.offsetHeight;
+            
+            // Animate in
+            newSlide.style.transition = 'all 0.6s ease-out';
+            newSlide.style.opacity = '1';
+            newSlide.style.transform = 'translateY(0)';
+            
+            // Reset transitions after animation
+            setTimeout(() => {
+              newSlide.style.transition = '';
+            }, 600);
+            
+            // Animate slide elements with stagger effect
+            animateSlideElements(newSlide);
+          }, 200);
+        } else {
+          slides.forEach((slide) => slide.classList.remove('active'));
+          slides[index].classList.add('active');
+          animateSlideElements(slides[index]);
+        }
+
+        document.getElementById('currentSlide').textContent = index + 1;
+
+        const progress = ((index + 1) / totalSlides) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+
+        // Update navigation buttons
+        document.getElementById('prevBtn').disabled = index === 0;
+        document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+
+        if (index === 0) {
+          document
+            .getElementById('prevBtn')
+            .classList.add('opacity-50', 'cursor-not-allowed');
+        } else {
+          document
+            .getElementById('prevBtn')
+            .classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        if (index === totalSlides - 1) {
+          document
+            .getElementById('nextBtn')
+            .classList.add('opacity-50', 'cursor-not-allowed');
+        } else {
+          document
+            .getElementById('nextBtn')
+            .classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+      }
+
+      function animateSlideElements(slide) {
+        // Reset any existing animations
+        const animatedElements = slide.querySelectorAll('[class*="animate-"]');
+        animatedElements.forEach(el => {
+          el.style.animation = 'none';
+          el.offsetHeight; // Trigger reflow
+          el.style.animation = '';
+        });
+
+        // Animate cards and elements with stagger effect
+        const cards = slide.querySelectorAll('.bg-white, .bg-gradient-to-br, .rounded-xl, .shadow-md, .shadow-lg');
+        cards.forEach((card, index) => {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(30px) scale(0.95)';
+          
+          setTimeout(() => {
+            card.style.transition = 'all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1)';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0) scale(1)';
+            
+            setTimeout(() => {
+              card.style.transition = '';
+            }, 600);
+          }, index * 100 + 300);
+        });
+
+        // Animate grid items
+        const gridItems = slide.querySelectorAll('.grid > div');
+        gridItems.forEach((item, index) => {
+          if (!item.closest('.bg-white')) { // Don't double animate if already animated as card
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(' + (index % 2 === 0 ? '-30px' : '30px') + ')';
+            
+            setTimeout(() => {
+              item.style.transition = 'all 0.7s ease-out';
+              item.style.opacity = '1';
+              item.style.transform = 'translateX(0)';
+              
+              setTimeout(() => {
+                item.style.transition = '';
+              }, 700);
+            }, index * 150 + 400);
+          }
+        });
+      }
+
+      function nextSlide() {
+        if (currentSlideIndex < totalSlides - 1) {
+          currentSlideIndex++;
+          showSlide(currentSlideIndex);
+        }
+      }
+
+      function prevSlide() {
+        if (currentSlideIndex > 0) {
+          currentSlideIndex--;
+          showSlide(currentSlideIndex);
+        }
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      }
+
+      function printSlides() {
+        window.print();
+      }
+
+      // Event listeners
+      document.getElementById('nextBtn').addEventListener('click', nextSlide);
+      document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+      // Keyboard navigation
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevSlide();
+        } else if (e.key === 'Escape') {
+          if (document.fullscreenElement) {
+            document.exitFullscreen();
+          }
+        }
+      });
+
+      // Initialize
+      showSlide(0);
+
+      // Auto-save progress to localStorage
+      function saveProgress() {
+        localStorage.setItem('presentationProgress', currentSlideIndex);
+      }
+
+      function loadProgress() {
+        const saved = localStorage.getItem('presentationProgress');
+        if (saved !== null) {
+          currentSlideIndex = parseInt(saved);
+          showSlide(currentSlideIndex);
+        }
+      }
+
+      // Load saved progress on page load
+      window.addEventListener('load', loadProgress);
+
+      // Save progress when slide changes
+      document
+        .getElementById('nextBtn')
+        .addEventListener('click', saveProgress);
+      document
+        .getElementById('prevBtn')
+        .addEventListener('click', saveProgress);
+
+      // Photo Gallery functionality
+      let currentPhotoIndex = 0;
+      const totalPhotos = 6;
+      
+      function showPhoto(index) {
+        const galleryTrack = document.getElementById('gallery-track');
+        if (galleryTrack) {
+          // Calculate translation (each slide is 50% width, so -50% per slide)
+          const translateX = -(index * 50);
+          galleryTrack.style.transform = `translateX(${translateX}%)`;
+          
+          // Update indicators
+          for (let i = 0; i < 5; i++) {
+            const indicator = document.getElementById(`photoIndicator-${i}`);
+            if (indicator) {
+              if (i === Math.floor(index / 1)) {
+                indicator.classList.remove('bg-gray-300');
+                indicator.classList.add('bg-blue-500');
+              } else {
+                indicator.classList.remove('bg-blue-500');
+                indicator.classList.add('bg-gray-300');
+              }
+            }
+          }
+        }
+      }
+
+      function nextPhoto() {
+        if (currentPhotoIndex < totalPhotos - 2) { // -2 because we show 2 at a time
+          currentPhotoIndex++;
+          showPhoto(currentPhotoIndex);
+        }
+      }
+
+      function prevPhoto() {
+        if (currentPhotoIndex > 0) {
+          currentPhotoIndex--;
+          showPhoto(currentPhotoIndex);
+        }
+      }
+
+      // Initialize gallery when page loads
+      window.addEventListener('load', function() {
+        const prevPhotoBtn = document.getElementById('prevPhoto');
+        const nextPhotoBtn = document.getElementById('nextPhoto');
+        
+        if (prevPhotoBtn) {
+          prevPhotoBtn.addEventListener('click', prevPhoto);
+        }
+        if (nextPhotoBtn) {
+          nextPhotoBtn.addEventListener('click', nextPhoto);
+        }
+        
+        // Initialize first photo
+        showPhoto(0);
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement('script');
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9942f77a702e45e2',t:'MTc2MTQwODQ0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName('head')[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement('iframe');
+          a.height = 1;
+          a.width = 1;
+          a.style.position = 'absolute';
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = 'none';
+          a.style.visibility = 'hidden';
+          document.body.appendChild(a);
+          if ('loading' !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener('DOMContentLoaded', c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              'loading' !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
